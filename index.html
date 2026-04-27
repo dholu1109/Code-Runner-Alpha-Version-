@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Runner (Version Alpha)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══ START SCREEN ═══ -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-bg-grid"></div>
+        <div class="start-inner">
+            <div class="start-car">🚗</div>
+            <div class="start-title">
+                <span class="yo">Code</span><span class="runner">RUNNER</span>
+            </div>
+            <div class="start-tagline">Code &middot; Race &middot; Win</div>
+            <button class="start-btn" id="startBtn">START ENGINE</button>
+            <div class="start-instructions">
+                <div class="inst-item">
+                    <span class="inst-dot green"></span>
+                    For Every Correct Answer = Car moves forward, Score point increases, and you get more time
+                </div>
+                <div class="inst-item">
+                    <span class="inst-dot red"></span>
+                    For Every Incorrect Answer = Car moves back and Score point decreases
+                </div>
+                <div class="inst-item">
+                    <span class="inst-dot yellow"></span>
+                    Reach the finish line before time runs out to win.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ WIN / LOSE OVERLAY ═══ -->
+    <div class="overlay" id="overlay">
+        <div class="overlay-bg"></div>
+        <div class="overlay-card" id="overlayCard">
+            <span class="overlay-icon" id="overlayIcon"></span>
+            <div class="overlay-title" id="overlayTitle"></div>
+            <div class="overlay-sub"   id="overlaySub"></div>
+            <div class="overlay-score" id="overlayScore"></div>
+            <button class="replay-btn" onclick="location.reload()">⟳ &nbsp;RACE AGAIN</button>
+        </div>
+    </div>
+
+    <!-- ═══ MAIN GAME ═══ -->
+    <div class="game-container">
+
+        <!-- HUD bar -->
+        <div class="hud">
+            <div class="hud-logo">Code<span>RUNNER</span></div>
+            <div class="hud-stats">
+                <div class="stat-chip score">
+                    <span class="chip-icon">⭐</span>
+                    <span class="chip-val" id="scoreDisplay">0</span>
+                </div>
+                <div class="stat-chip timer" id="timerChip">
+                    <span class="chip-icon">⏱</span>
+                    <span class="chip-val" id="timerEl">⏳ 10s</span>
+                </div>
+                <div class="stat-chip qcount">
+                    <span class="chip-icon">🎯</span>
+                    <span class="chip-val" id="qCountDisplay">1 / 5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RACE TRACK -->
+        <div class="road">
+            <!-- atmosphere -->
+            <div class="stars-layer" id="starsLayer"></div>
+
+            <!-- road surface elements -->
+            <div class="road-surface"></div>
+            <div class="markings"></div>
+            <div class="road-edge-top"></div>
+            <div class="road-edge-bottom"></div>
+
+            <!-- progress bar -->
+            <div class="progress-wrap">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- speed lines (behind car, shown on correct answer) -->
+            <div class="speed-lines" id="speedLines">
+                <div class="spd" style="--w:110px;--d:0.22s"></div>
+                <div class="spd" style="--w:75px; --d:0.32s"></div>
+                <div class="spd" style="--w:90px; --d:0.27s"></div>
+            </div>
+
+            <!-- the car -->
+            <div id="car">🚗</div>
+
+            <!-- finish flag -->
+            <div class="finish-line">
+                <div class="checkers"></div>
+                <span>FINISH</span>
+            </div>
+
+            <!-- timer badge (kept for layout compat, hidden — hud timer replaces it) -->
+            <div id="timer" style="display:none">⏳ 10s</div>
+        </div>
+
+        <!-- QUIZ DASHBOARD -->
+        <div class="dashboard">
+            <div class="q-badge" id="qBadge">QUESTION 1 / 5</div>
+            <div class="q-label">CODING CHALLENGE</div>
+            <div class="stats-panel">
+                <p id="question">Loading Challenge...</p>
+            </div>
+            <div id="options" class="options-grid"></div>
+        </div>
+
+    </div>
+
+    <!-- sounds -->
+    <audio id="correctSound" src="correct final.mp3"></audio>
+    <audio id="wrongSound"   src="wrong final.mp3"></audio>
+    <audio id="winSound"     src="win final.mp3"></audio>
+    <audio id="loseSound"    src="lose.mp3"></audio>
+
+    <script src="index.js"></script>
+</body>
+</html>
